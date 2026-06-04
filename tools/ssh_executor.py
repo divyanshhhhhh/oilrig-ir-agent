@@ -5,9 +5,10 @@ import logging
 import subprocess
 from typing import Any
 
+from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv("/home/ubuntu/ir-agent/config/.env")
+load_dotenv(Path(__file__).resolve().parents[1] / "config" / ".env")
 
 logger = logging.getLogger("ir_agent.firewall")
 

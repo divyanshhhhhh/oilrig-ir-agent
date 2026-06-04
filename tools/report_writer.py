@@ -4,13 +4,15 @@ import logging
 from datetime import datetime
 from typing import Any
 
+from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv("/home/ubuntu/ir-agent/config/.env")
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(_PROJECT_ROOT / "config" / ".env")
 
 logger = logging.getLogger("ir_agent.report")
 
-REPORTS_DIR = "/home/ubuntu/ir-agent/reports"
+REPORTS_DIR = str(_PROJECT_ROOT / "reports")
 
 
 def write_response_log(response_result: dict, action: str) -> str:

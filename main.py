@@ -1,6 +1,5 @@
 import os
 import sys
-import json
 import time
 import uuid
 import asyncio
@@ -19,7 +18,9 @@ from dashboard.run_dashboard import start_dashboard_thread
 
 warnings.filterwarnings("ignore", message="Unverified HTTPS request")
 
-load_dotenv("/home/ubuntu/ir-agent/config/.env")
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+load_dotenv(PROJECT_ROOT / "config" / ".env")
 setup_telemetry(project_name="ir-agent")
 start_dashboard_thread()
 
@@ -32,8 +33,8 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 DRY_RUN = os.getenv("DRY_RUN", "true").lower() == "true"
 POLL_INTERVAL = int(os.getenv("POLL_INTERVAL_SECONDS", "15"))
 LAST_SEEN_FILE = "/tmp/ir_agent_last_seen.txt"
-HUNTING_RULES_FILE = "/home/ubuntu/ir-agent/config/hunting_rules.yaml"
-LOGS_DIR = "/home/ubuntu/ir-agent/logs"
+HUNTING_RULES_FILE = str(PROJECT_ROOT / "config" / "hunting_rules.yaml")
+LOGS_DIR = str(PROJECT_ROOT / "logs")
 
 logging.basicConfig(
     level=LOG_LEVEL,

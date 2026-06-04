@@ -461,7 +461,7 @@ POST /active-response
 Body: {"command": "kill-proc", "arguments": ["module.exe"], "alert": {"data": {"win": ...}}}
 ```
 
-**Mandatory pre-condition:** Response agent MUST write `/home/ubuntu/ir-agent/reports/response_<timestamp>.json`
+**Mandatory pre-condition:** Response agent MUST write `reports/response_<timestamp>.json`
 BEFORE executing any containment action. This file serves as the audit trail.
 
 ---
@@ -525,7 +525,7 @@ Heavy: openrouter/deepseek/deepseek-v3.2               → openrouter/google/gem
 - Based on DFIR Report: ["Collect, Exfiltrate, Sleep, Repeat"](https://thedfirreport.com/2023/02/06/collect-exfiltrate-sleep-repeat/) (2023-02-06)
 - Simulates OilRig/APT34 intrusion chain
 - Attack source code: `/home/kali/AttackScript/` on Kali VM
-- Operator runbook: `~/ir-agent/info/README.md`
+- Threat context: `info/context.md`
 - Wazuh custom rules: `/var/ossec/etc/rules/local_rules.xml`
 - Suricata custom rules: `/var/lib/suricata/rules/local.rules`
 - IR agent project: `~/ir-agent/`

@@ -4,12 +4,13 @@ import asyncio
 import logging
 from collections import deque
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
-load_dotenv("/home/ubuntu/ir-agent/config/.env")
+load_dotenv(Path(__file__).resolve().parents[1] / "config" / ".env")
 
 logger = logging.getLogger("ir_agent.llm")
 
@@ -172,7 +173,7 @@ async def _call_with_fallback(
         from langfuse import Langfuse
         from dotenv import load_dotenv
         import os
-        load_dotenv("/home/ubuntu/ir-agent/config/.env")
+        load_dotenv(Path(__file__).resolve().parents[1] / "config" / ".env")
         lf_public = os.getenv("LANGFUSE_PUBLIC_KEY", "")
         lf_secret = os.getenv("LANGFUSE_SECRET_KEY", "")
         lf_host = os.getenv("LANGFUSE_HOST") or os.getenv("LANGFUSE_BASE_URL") or "https://cloud.langfuse.com"

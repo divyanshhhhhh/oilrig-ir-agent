@@ -30,6 +30,9 @@ logs/
 
 # IDE / tooling
 .cursor/
+.claude/
+CLAUDE.md
+plan.md
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/

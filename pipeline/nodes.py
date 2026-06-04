@@ -3,6 +3,7 @@ import re
 import logging
 import asyncio
 import time
+from pathlib import Path
 from typing import Any
 
 from tools.llm_client import call_fast_llm, call_mid_llm, call_heavy_llm
@@ -27,7 +28,7 @@ def _get_langfuse():
             from langfuse import Langfuse
             from dotenv import load_dotenv
             import os
-            load_dotenv("/home/ubuntu/ir-agent/config/.env")
+            load_dotenv(Path(__file__).resolve().parents[1] / "config" / ".env")
             _langfuse_client = Langfuse(
                 public_key=os.getenv("LANGFUSE_PUBLIC_KEY", ""),
                 secret_key=os.getenv("LANGFUSE_SECRET_KEY", ""),
@@ -64,7 +65,7 @@ def _load_context() -> str:
     global _context_cache
     if _context_cache is None:
         try:
-            with open("/home/ubuntu/ir-agent/info/context.md", "r") as f:
+            with open(Path(__file__).resolve().parents[1] / "info" / "context.md", "r") as f:
                 _context_cache = f.read()
         except Exception as e:
             logger.error(f"[Context] Failed to load context.md: {e}")

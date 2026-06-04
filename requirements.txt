@@ -8,3 +8,5 @@ rich>=14.0
 pyyaml>=6.0
 requests>=2.33
 langfuse>=0.50.0
+flask>=3.0
+flask-cors>=4.0

@@ -106,7 +106,7 @@ A real-time web dashboard visualizes the pipeline as it runs:
 ### Setup
 
 ```bash
-git clone https://github.com/<your-username>/oilrig-ir-agent.git
+git clone https://github.com/divyanshhhhhh/oilrig-ir-agent.git
 cd oilrig-ir-agent
 python3 -m venv venv
 source venv/bin/activate

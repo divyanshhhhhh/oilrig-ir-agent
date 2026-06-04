@@ -2,12 +2,13 @@ import os
 import json
 import logging
 from datetime import datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 import requests
 from dotenv import load_dotenv
 
-load_dotenv("/home/ubuntu/ir-agent/config/.env")
+load_dotenv(Path(__file__).resolve().parents[1] / "config" / ".env")
 
 logger = logging.getLogger("ir_agent.wazuh")
 
