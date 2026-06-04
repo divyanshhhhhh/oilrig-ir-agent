@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-04-09T20:55:00.000-0400",
+  "rule": {
+    "level": 15,
+    "description": "OilRig correlation: 4+ TTP indicators on same host in 10 min",
+    "id": "100190",
+    "firedtimes": 1,
+    "groups": ["oilrig", "apt34", "attack_simulation", "correlation", "oilrig_ttp"]
+  },
+  "agent": {
+    "id": "002",
+    "name": "Workstation1",
+    "ip": "192.168.20.10"
+  },
+  "id": "1775782500.62140000",
+  "location": "EventChannel"
+}

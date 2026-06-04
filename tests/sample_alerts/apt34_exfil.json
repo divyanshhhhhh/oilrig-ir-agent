@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-04-09T20:50:00.409-0400",
+  "rule": {
+    "level": 15,
+    "description": "OilRig TTP: Exfiltration traffic detected",
+    "id": "100161",
+    "firedtimes": 1,
+    "groups": ["oilrig", "apt34", "attack_simulation", "oilrig_ttp"]
+  },
+  "agent": {
+    "id": "002",
+    "name": "Workstation1",
+    "ip": "192.168.20.10"
+  },
+  "id": "1775782200.62134345",
+  "data": {
+    "win": {
+      "eventdata": {
+        "destinationIp": "192.168.30.10",
+        "destinationPort": "8082"
+      }
+    }
+  },
+  "location": "EventChannel"
+}

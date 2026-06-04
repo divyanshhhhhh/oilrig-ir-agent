@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-04-09T20:50:00.159-0400",
+  "rule": {
+    "level": 12,
+    "description": "OilRig TTP: Script host running .vbs/.js file from AppData (persistence relay)",
+    "id": "100103",
+    "mitre": {
+      "id": ["T1059.005", "T1547.001"],
+      "tactic": ["Execution", "Persistence", "Privilege Escalation"],
+      "technique": ["Visual Basic", "Registry Run Keys / Startup Folder"]
+    },
+    "firedtimes": 2,
+    "mail": true,
+    "groups": ["oilrig", "apt34", "attack_simulation", "execution", "persistence", "oilrig_ttp"]
+  },
+  "agent": {
+    "id": "002",
+    "name": "Workstation1",
+    "ip": "192.168.20.10"
+  },
+  "manager": {
+    "name": "ubuntu2404"
+  },
+  "id": "1775782200.62120820",
+  "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\"}}}",
+  "data": {
+    "win": {
+      "system": {
+        "providerName": "Microsoft-Windows-Sysmon",
+        "eventID": "1",
+        "computer": "DESKTOP-K795F9K.corp.local"
+      },
+      "eventdata": {
+        "image": "C:\\\\Windows\\\\System32\\\\wscript.exe",
+        "commandLine": "C:\\\\Windows\\\\system32\\\\wscript.EXE C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Microsoft\\\\Windows\\\\Update\\\\Updater.vbs",
+        "parentImage": "C:\\\\Windows\\\\System32\\\\svchost.exe"
+      }
+    }
+  },
+  "location": "EventChannel"
+}

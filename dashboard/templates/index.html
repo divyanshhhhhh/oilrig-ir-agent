@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OilRig IR Agent — Live Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <!-- SECTION 1: Header -->
+    <header class="header">
+        <div class="header-left">
+            <h1>OilRig IR Agent — Live Dashboard</h1>
+            <p class="subtitle">OilRig/APT34 Threat Detection</p>
+        </div>
+        <div class="header-right">
+            <div class="stat-pill">
+                <span class="stat-label">Runs Today:</span>
+                <span class="stat-value" id="stat-runs">0</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-label">Containments:</span>
+                <span class="stat-value" id="stat-containments">0</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-label">Avg Duration:</span>
+                <span class="stat-value" id="stat-duration">0s</span>
+            </div>
+            <div class="connection-status" id="connection-status">
+                <span class="status-dot" id="status-dot"></span>
+                <span class="status-text" id="status-text">DISCONNECTED</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 2: Pipeline Flow Diagram -->
+    <section class="pipeline-section">
+        <div class="pipeline-flow">
+            <div class="agent-box" id="agent-ingestion" data-agent="Ingestion">
+                <div class="agent-name">Ingestion</div>
+                <div class="agent-status">IDLE</div>
+                <div class="agent-model">-</div>
+                <div class="agent-task"></div>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="agent-box" id="agent-enrichment" data-agent="Enrichment">
+                <div class="agent-name">Enrichment</div>
+                <div class="agent-status">IDLE</div>
+                <div class="agent-model">-</div>
+                <div class="agent-task"></div>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="agent-box" id="agent-triage" data-agent="Triage">
+                <div class="agent-name">Triage</div>
+                <div class="agent-status">IDLE</div>
+                <div class="agent-model">-</div>
+                <div class="agent-task"></div>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="agent-box" id="agent-response" data-agent="Response">
+                <div class="agent-name">Response</div>
+                <div class="agent-status">IDLE</div>
+                <div class="agent-model">-</div>
+                <div class="agent-task"></div>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="agent-box" id="agent-reporting" data-agent="Reporting">
+                <div class="agent-name">Reporting</div>
+                <div class="agent-status">IDLE</div>
+                <div class="agent-model">-</div>
+                <div class="agent-task"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Two Columns -->
+    <section class="main-content">
+        <!-- LEFT COLUMN: Live Event Feed -->
+        <div class="column-left">
+            <div class="panel-header">
+                <h2>Live Event Feed</h2>
+                <button class="toggle-btn" id="pause-btn">Pause Feed</button>
+            </div>
+            <div class="event-feed" id="event-feed">
+                <!-- Events will be added here -->
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Current Run Detail & ATT&CK Chart -->
+        <div class="column-right">
+            <!-- TOP PANEL: Current Run Detail -->
+            <div class="panel current-run-panel">
+                <div class="panel-header">
+                    <h2>Current Run Detail</h2>
+                </div>
+                <div class="current-run-content" id="current-run">
+                    <div class="awaiting-alert">
+                        <div class="pulse-animation"></div>
+                        <p>Awaiting next alert...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTTOM PANEL: ATT&CK Technique Chart -->
+            <div class="panel technique-panel">
+                <div class="panel-header">
+                    <h2>ATT&CK Technique Hits</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="technique-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Recent Runs Table -->
+    <section class="recent-runs-section">
+        <div class="panel-header">
+            <h2>Recent Pipeline Runs</h2>
+        </div>
+        <div class="table-container">
+            <table class="runs-table" id="runs-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Run ID</th>
+                        <th>Victim</th>
+                        <th>Alert Rule</th>
+                        <th>Techniques</th>
+                        <th>Containment</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody id="runs-tbody">
+                    <!-- Rows will be added here -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

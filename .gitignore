@@ -1,0 +1,41 @@
+# Environment & secrets
+config/.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+env/
+
+# Generated reports (contain live alert data)
+reports/
+
+# Runtime state files
+/tmp/ir_agent_last_seen.txt
+*.db
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# IDE / tooling
+.cursor/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

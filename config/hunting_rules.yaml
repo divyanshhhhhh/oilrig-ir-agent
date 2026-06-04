@@ -1,0 +1,138 @@
+# ============================================================================
+# OilRig / APT34 — Wazuh Hunting Rules Configuration
+#
+# Populate this file with Wazuh rule IDs that correspond to OilRig TTPs.
+# The IR agent will monitor alerts matching these rule IDs.
+#
+# Format:
+#   - id: <wazuh_rule_id>
+#     description: <short description of the detection>
+#     mitre_id: <MITRE ATT&CK technique ID>
+#     severity: <low | medium | high | critical>
+# ============================================================================
+hunting_rules:
+  # --- Initial Access ---
+  - id: 100101
+    description: "Office process spawned script host/LOLBin (macro execution)"
+    mitre_id: T1204.002
+    severity: critical
+
+  # --- Execution / Persistence ---
+  - id: 100102
+    description: "PowerShell executing .ps1 from user AppData"
+    mitre_id: T1059.001
+    severity: high
+  - id: 100103
+    description: "wscript/cscript running .vbs from AppData"
+    mitre_id: T1059.005
+    severity: high
+  - id: 100104
+    description: "PowerShell with -EncodedCommand (obfuscation)"
+    mitre_id: T1027
+    severity: high
+  - id: 100105
+    description: "schtasks /create /xml (scheduled task from XML)"
+    mitre_id: T1053.005
+    severity: high
+  - id: 100106
+    description: "Scheduled task with masquerading system-update name"
+    mitre_id: T1036.004
+    severity: high
+
+  # --- Ingress Tool Transfer ---
+  - id: 100107
+    description: "PowerShell file download (Invoke-WebRequest / iwr)"
+    mitre_id: T1105
+    severity: high
+  - id: 100108
+    description: "Process launched with .ahk script (AutoHotkey keylogger)"
+    mitre_id: T1056.001
+    severity: critical
+
+  # --- Discovery ---
+  - id: 100109
+    description: "Discovery command spawned by script interpreter"
+    mitre_id: T1082
+    severity: medium
+  - id: 100110
+    description: "Archive utility (makecab/7z) spawned by script interpreter"
+    mitre_id: T1560.001
+    severity: high
+  - id: 100111
+    description: "PowerShell LDAP/DirectorySearcher domain enumeration"
+    mitre_id: T1087.002
+    severity: high
+  - id: 100112
+    description: "PowerShell screen capture (System.Drawing)"
+    mitre_id: T1113
+    severity: critical
+  - id: 100113
+    description: "schtasks /run invoked by script interpreter"
+    mitre_id: T1053.005
+    severity: medium
+  - id: 100114
+    description: "Executable launched from user-writable public path"
+    mitre_id: T1036.005
+    severity: high
+
+  # --- File Create (EID 11) ---
+  - id: 100130
+    description: "Script artifact written to user AppData"
+    mitre_id: T1547.001
+    severity: high
+  - id: 100131
+    description: ".ahk file created on disk (AutoHotkey keylogger deployed)"
+    mitre_id: T1056.001
+    severity: critical
+  - id: 100132
+    description: "Executable dropped in Users\\Public or ProgramData"
+    mitre_id: T1105
+    severity: high
+  - id: 100133
+    description: "Archive file staged in temp/public path"
+    mitre_id: T1560.001
+    severity: high
+  - id: 100134
+    description: "XML task definition file written by script interpreter"
+    mitre_id: T1053.005
+    severity: high
+
+  # --- Registry (EID 13) ---
+  - id: 100140
+    description: "Scheduled task registry key created (TaskCache)"
+    mitre_id: T1053.005
+    severity: medium
+  - id: 100141
+    description: "Registry Run/RunOnce persistence key modified"
+    mitre_id: T1547.001
+    severity: high
+
+  # --- Indicator Removal ---
+  - id: 100150
+    description: "Script interpreter deleted file from temp/public (indicator removal)"
+    mitre_id: T1070.004
+    severity: medium
+
+  # --- Suricata IDS Alerts (correlated in Wazuh) ---
+  - id: 100160
+    description: "Suricata: APT34/OilRig TTP signature detected"
+    mitre_id: T1071.001
+    severity: high
+  - id: 100161
+    description: "Suricata: Exfiltration traffic detected"
+    mitre_id: T1041
+    severity: critical
+  - id: 100162
+    description: "Suricata: C2 beacon traffic detected"
+    mitre_id: T1071.001
+    severity: critical
+  - id: 100163
+    description: "Suricata: Tool/payload download detected"
+    mitre_id: T1105
+    severity: high
+
+  # --- Correlation (highest priority) ---
+  - id: 100190
+    description: "OilRig correlation: 4+ TTP indicators on same host in 10 min"
+    mitre_id: T1071.001
+    severity: critical
